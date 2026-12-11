@@ -1,0 +1,56 @@
+{
+  "name": "Riffado",
+  "slug": "riffado",
+  "categories": [
+    20,
+    12
+  ],
+  "date_created": "2026-12-11",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 3000,
+  "documentation": "https://riffado.com/docs",
+  "website": "https://riffado.com/",
+  "repository": "https://github.com/riffado/riffado",
+  "architectures": [
+    "amd64"
+  ],
+  "platforms": [
+    "pve"
+  ],
+  "logo": "https://cdn.jsdelivr.net/gh/riffado/riffado@main/public/icon-512.png",
+  "description": "Riffado is an open-source, self-hosted AI transcription companion for voice recorders such as the Plaud Note family. It syncs recordings from your device, transcribes and summarizes them using any OpenAI-compatible provider, ElevenLabs, or free in-browser Whisper, and stores everything encrypted on your own infrastructure.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/riffado.sh",
+      "config_path": "/opt/riffado_data/.env",
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Open /register to create your account and run the onboarding wizard. Set DISABLE_REGISTRATION=true in /opt/riffado_data/.env and restart riffado afterward to close sign-ups.",
+      "type": "info"
+    },
+    {
+      "text": "If you place Riffado behind a reverse proxy, update APP_URL (and optionally set RATE_LIMIT_TRUST_PROXY_HEADERS=true) in /opt/riffado_data/.env and run systemctl restart riffado.",
+      "type": "info"
+    },
+    {
+      "text": "Keep a backup of ENCRYPTION_KEY in /opt/riffado_data/.env: tokens, API keys, transcripts, and summaries are encrypted at rest with it.",
+      "type": "warning"
+    }
+  ]
+}
