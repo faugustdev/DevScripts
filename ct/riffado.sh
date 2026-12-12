@@ -46,6 +46,7 @@ function update_script() {
     $STD git add content/docs
     $STD git -c user.name=Riffado -c user.email=build@localhost commit -m "init"
     $STD pnpm install --frozen-lockfile
+    grep -q "proxyClientMaxBodySize" next.config.ts || sed -i 's/output: "standalone",/output: "standalone", experimental: { proxyClientMaxBodySize: "500mb" },/' next.config.ts
     NEXT_TELEMETRY_DISABLED=1 $STD pnpm build
     cp -r .next/static .next/standalone/.next/
     cp -r public .next/standalone/
